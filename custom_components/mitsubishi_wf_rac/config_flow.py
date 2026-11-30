@@ -69,8 +69,9 @@ SECTION_INDOOR_TEMPERATURE_SOURCE = "indoor_temperature_source"
 SECTION_SETPOINT_OFFSETS = "setpoint_offsets"
 SECTION_SENSOR_OFFSETS = "sensor_offsets"
 
-# One indoor unit has nothing to share an outdoor unit with.
-OUTDOOR_UNIT_MIN_MEMBERS = 2
+# A single-split has one indoor unit on its outdoor unit, and may still
+# want the outdoor unit's readings on a device of their own.
+OUTDOOR_UNIT_MIN_MEMBERS = 1
 
 
 class WfRacConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -459,8 +460,8 @@ class WfRacConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Handle adding by hand: a module, or an outdoor unit over modules.
 
-        The choice is only offered once there are enough indoor units for an
-        outdoor unit to group. Everybody else gets the form they always got.
+        The choice is only offered once there is an indoor unit an outdoor
+        unit could be added for. A first setup gets the form it always got.
         """
         if (
             user_input is None

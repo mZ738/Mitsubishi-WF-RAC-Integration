@@ -389,9 +389,7 @@ def bypass_entry_setup():
         yield
 
 
-async def test_one_indoor_unit_gets_the_plain_form(hass: HomeAssistant):
-    _module_entry(hass, "Bedroom")
-
+async def test_a_first_setup_gets_the_plain_form(hass: HomeAssistant):
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
@@ -400,9 +398,8 @@ async def test_one_indoor_unit_gets_the_plain_form(hass: HomeAssistant):
     assert result["step_id"] == "user"
 
 
-async def test_two_indoor_units_get_the_choice(hass: HomeAssistant):
+async def test_an_indoor_unit_brings_the_choice(hass: HomeAssistant):
     _module_entry(hass, "Bedroom")
-    _module_entry(hass, "Bathroom")
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -446,9 +443,11 @@ async def test_outdoor_unit_flow_creates_an_entry(
     assert not WfRacConfigFlow.async_supports_options_flow(result["result"])
 
 
-async def test_outdoor_unit_flow_wants_two_members(hass: HomeAssistant):
+async def test_a_single_split_can_have_an_outdoor_unit(
+    hass: HomeAssistant, bypass_entry_setup
+):
+    """One indoor unit, nothing shared: the readings just get their own device."""
     bedroom = _module_entry(hass, "Bedroom")
-    _module_entry(hass, "Bathroom")
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -457,7 +456,24 @@ async def test_outdoor_unit_flow_wants_two_members(hass: HomeAssistant):
         result["flow_id"], {"next_step_id": "outdoor_unit"}
     )
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {"name": "Roof", CONF_MEMBERS: [bedroom.entry_id]}
+        result["flow_id"], {"name": "Balcony", CONF_MEMBERS: [bedroom.entry_id]}
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_MEMBERS] == [bedroom.entry_id]
+
+
+async def test_outdoor_unit_flow_wants_a_member(hass: HomeAssistant):
+    _module_entry(hass, "Bedroom")
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"next_step_id": "outdoor_unit"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"name": "Roof", CONF_MEMBERS: []}
     )
 
     assert result["type"] is FlowResultType.FORM
@@ -469,7 +485,6 @@ async def test_members_of_another_outdoor_unit_are_not_offered(
 ):
     bedroom = _module_entry(hass, "Bedroom")
     bathroom = _module_entry(hass, "Bathroom")
-    _module_entry(hass, "Living room")
     MockConfigEntry(
         domain=DOMAIN,
         title="Roof",
@@ -479,7 +494,7 @@ async def test_members_of_another_outdoor_unit_are_not_offered(
         },
     ).add_to_hass(hass)
 
-    # One free indoor unit left: no outdoor unit to offer, so no menu either.
+    # No indoor unit left to add an outdoor unit for, so no menu either.
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )

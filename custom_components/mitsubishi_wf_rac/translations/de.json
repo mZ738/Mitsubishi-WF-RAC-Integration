@@ -6,14 +6,14 @@
       "invalid_host": "Ungültiger Hostname oder ungültige IP-Adresse",
       "host_already_configured": "Klima IP bereits konfiguriert als [{error_name}]",
       "too_many_devices_registered": "Für diese Klimaanlage sind zu viele Geräte registriert. Bitte löschen Sie ein Gerät (in der App) oder führen Sie einen Werksreset des Moduls durch.",
-      "too_few_members": "Mindestens zwei Innengeräte auswählen. Ein einzelnes teilt sich mit niemandem ein Außengerät."
+      "too_few_members": "Mindestens ein Innengerät auswählen."
     },
     "abort": {
       "existing_instance_updated": "Vorhandene Konfiguration aktualisiert.",
       "already_configured": "Klima ist bereits konfiguriert",
       "reconfigure_successful": "Neukonfiguration erfolgreich",
       "wrong_device": "Hinter dieser Adresse antwortet ein anderes Klimagerät als das, für das dieser Eintrag angelegt wurde. Trage wieder die Adresse des ursprünglichen Geräts ein, oder lege für das andere einen eigenen Eintrag an.",
-      "not_enough_indoor_units": "Ein Außengerät braucht mindestens zwei Innengeräte, die noch zu keinem anderen Außengerät gehören. Zuerst die Innengeräte hinzufügen."
+      "not_enough_indoor_units": "Jedes Innengerät gehört bereits zu einem Außengerät. Zuerst ein Innengerät hinzufügen."
     },
     "step": {
       "user": {
@@ -31,7 +31,7 @@
         "title": "WF-RAC AC Verbindungs-Info",
         "menu_options": {
           "airco": "Klimagerät hinzufügen",
-          "outdoor_unit": "Innengeräte unter einem gemeinsamen Außengerät zusammenfassen"
+          "outdoor_unit": "Außengerät für bereits eingerichtete Innengeräte hinzufügen"
         }
       },
       "airco": {
@@ -49,15 +49,15 @@
         "title": "WF-RAC AC Verbindungs-Info"
       },
       "outdoor_unit": {
-        "title": "Gemeinsames Außengerät",
-        "description": "Bei einer Multi-Split-Anlage teilen sich mehrere Innengeräte ein Außengerät, und jedes meldet Kompressorfrequenz, Betriebsstrom, Heißgastemperatur, Außen-Wärmetauscher und Außentemperatur mit demselben Wert. Hiermit bekommt das Außengerät ein eigenes Gerät, das diese Werte einmal liest – von dem Innengerät, das sie gerade liefern kann. Es baut selbst keine Verbindung auf, und die Innengeräte bleiben, wie sie sind.",
+        "title": "Außengerät",
+        "description": "Die Werte des Außengeräts – Kompressorfrequenz, Betriebsstrom, Heißgastemperatur, Außen-Wärmetauscher, Außentemperatur – kommen über die Innengeräte und stehen dort mit in der Liste. Bei einer Multi-Split-Anlage meldet jedes Innengerät am selben Außengerät sie mit demselben Wert. Hiermit bekommt das Außengerät ein eigenes Gerät, das diese Werte einmal liest – von dem Innengerät, das sie gerade liefern kann. Es baut selbst keine Verbindung auf, und die Innengeräte bleiben, wie sie sind.",
         "data": {
           "name": "Name",
           "members": "Innengeräte"
         },
         "data_description": {
           "name": "So heißt das Gerät des Außengeräts. Seine Entitäten werden danach benannt.",
-          "members": "Die Innengeräte, die an diesem Außengerät hängen, mindestens zwei. Geräte, die schon zu einem anderen Außengerät gehören, stehen nicht in der Liste."
+          "members": "Die Innengeräte, die an diesem Außengerät hängen: eines bei einer Single-Split-Anlage, bei Multi-Split alle, die es sich teilen. Geräte, die schon zu einem anderen Außengerät gehören, stehen nicht in der Liste."
         }
       },
       "discovery_confirm": {
@@ -89,7 +89,7 @@
           "members": "Innengeräte"
         },
         "data_description": {
-          "members": "Die Innengeräte, die an diesem Außengerät hängen, mindestens zwei. Geräte, die schon zu einem anderen Außengerät gehören, stehen nicht in der Liste."
+          "members": "Die Innengeräte, die an diesem Außengerät hängen: eines bei einer Single-Split-Anlage, bei Multi-Split alle, die es sich teilen. Geräte, die schon zu einem anderen Außengerät gehören, stehen nicht in der Liste."
         }
       }
     }

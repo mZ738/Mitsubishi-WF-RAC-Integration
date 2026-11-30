@@ -216,7 +216,7 @@ These duplicate the climate entity's swing/fan attributes as standalone entities
 | Vertical Swing Direction | same as `swing_mode` above | |
 | Fan Speed | same as `fan_mode` above | |
 
-## Shared outdoor unit (multi-split)
+## Outdoor unit
 
 On a multi-split, several indoor units hang on one outdoor unit, and every one of them reports the
 outdoor unit's readings with the same value: three indoor units, three identical compressor
@@ -224,9 +224,10 @@ frequencies. The module's API has no notion of an outdoor unit, so nothing detec
 which units belong together.
 
 **Settings** > **Devices & Services** > **Mitsubishi WF-RAC** > **Add entry** offers
-*Group indoor units under a shared outdoor unit* as soon as two indoor units are set up. Pick a
-name and the indoor units; that adds one more device, with the indoor units' devices listed under
-it. It connects to nothing itself, and the indoor units and their entities stay exactly as they
+*Add an outdoor unit for indoor units already set up* as soon as an indoor unit exists that
+belongs to no outdoor unit yet. Pick a name and the indoor units; that adds one more device, with
+the indoor units' devices listed under it. A single-split can have one too, with its one indoor
+unit: nothing is saved there, the outdoor unit's readings just move to a device of their own. It connects to nothing itself, and the indoor units and their entities stay exactly as they
 are. **Reconfigure** on the outdoor unit changes which indoor units belong to it.
 
 | Entity | Description |

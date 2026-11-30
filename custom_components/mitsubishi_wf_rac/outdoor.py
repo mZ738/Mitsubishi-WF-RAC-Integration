@@ -1,4 +1,4 @@
-"""A shared outdoor unit: the readings every indoor unit of a multi-split repeats.
+"""An outdoor unit: the readings that arrive through its indoor units.
 
 The module's API has no notion of an outdoor unit. Each WF-RAC module is one
 indoor unit, and compressor frequency, operating current, discharge
@@ -7,7 +7,8 @@ every one of them with the same value (wf-rac-module-reference.md, 5.4). That
 is three or four copies of one sensor, none of them marked as the shared one.
 
 An outdoor unit is a config entry of its own that lists the indoor units
-sharing it. It talks to no module. It listens to the coordinators of its
+connected to it - several on a multi-split, one on a single-split, where it
+only moves the readings to a device of their own. It talks to no module. It listens to the coordinators of its
 members and reads from one of them, the source, picked anew whenever a member
 updates:
 
